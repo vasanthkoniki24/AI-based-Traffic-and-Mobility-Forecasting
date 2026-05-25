@@ -1,0 +1,21 @@
+version: '3.9'
+
+services:
+  trafficmobility_db:
+    image: postgres:16
+    container_name: trafficmobility_db
+    restart: always
+
+    environment:
+      POSTGRES_DB: trafficmobility_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+      - "9000:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
